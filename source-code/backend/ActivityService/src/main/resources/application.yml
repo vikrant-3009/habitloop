@@ -1,0 +1,42 @@
+server:
+  port: 9082
+
+app:
+  jwt:
+    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+
+  internal:
+    service-token: myInternalServiceToken
+
+  analytics-service:
+    base-url: http://localhost:9085
+
+spring:
+  application:
+    name: activity-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/habitloop
+    username: activity_service_user
+    password: activity_service_dev
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: activity_service
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    schemas: activity_service
+    default-schema: activity_service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

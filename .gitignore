@@ -1,0 +1,27 @@
+# Java / Maven
+**/target/
+*.class
+
+# Node / Svelte / Stencil
+**/node_modules/
+**/.svelte-kit/
+**/build/
+**/dist/
+**/.vite/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

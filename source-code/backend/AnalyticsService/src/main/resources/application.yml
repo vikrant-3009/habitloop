@@ -1,0 +1,38 @@
+server:
+  port: 9085
+
+app:
+  jwt:
+    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+  internal:
+    service-token: myInternalServiceToken
+
+spring:
+  application:
+    name: analytics-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/habitloop
+    username: analytics_service_user
+    password: analytics_service_dev
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: analytics_service
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    schemas: analytics_service
+    default-schema: analytics_service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
