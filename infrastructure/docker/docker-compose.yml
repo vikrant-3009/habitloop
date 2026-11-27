@@ -1,0 +1,376 @@
+name: habitloop-vikrant-katoch
+
+services:
+  # --------------------------------------------------
+  # PostgreSQL Database
+  # --------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: habitloop-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: habitloop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - habitloop-postgres-data:/var/lib/postgresql/data
+      - ../../source-code/backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d habitloop"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - habitloop-network
+
+  # --------------------------------------------------
+  # User Service
+  # --------------------------------------------------
+  user-service:
+    build:
+      context: ../../source-code/backend/UserService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-user-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: user_service_user
+      SPRING_DATASOURCE_PASSWORD: user_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+
+    ports:
+      - "9081:9081"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - habitloop-network
+  
+  # --------------------------------------------------
+  # Activity Service
+  # --------------------------------------------------
+  activity-service:
+    build:
+      context: ../../source-code/backend/ActivityService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-activity-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9082
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: activity_service_user
+      SPRING_DATASOURCE_PASSWORD: activity_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      APP_INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?INTERNAL_SERVICE_TOKEN must be set}
+      APP_ANALYTICS_SERVICE_BASE_URL: http://analytics-service:9085
+
+    ports:
+      - "9082:9082"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analytics-service:
+        condition: service_started
+
+    networks:
+      - habitloop-network
+  
+  # --------------------------------------------------
+  # Challenge Service
+  # --------------------------------------------------
+  challenge-service:
+    build:
+      context: ../../source-code/backend/ChallengeService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-challenge-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9083
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: challenge_service_user
+      SPRING_DATASOURCE_PASSWORD: challenge_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      APP_USER_SERVICE_BASE_URL: http://user-service:9081
+
+    ports:
+      - "9083:9083"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+
+    networks:
+      - habitloop-network
+  
+  # --------------------------------------------------
+  # Integration Service
+  # --------------------------------------------------
+  integration-service:
+    build:
+      context: ../../source-code/backend/IntegrationService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-integration-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9084
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: integration_service_user
+      SPRING_DATASOURCE_PASSWORD: integration_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      APP_WEBHOOK_SECRET: ${WEBHOOK_SECRET:?WEBHOOK_SECRET must be set}
+      APP_INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?INTERNAL_SERVICE_TOKEN must be set}
+      APP_ACTIVITY_SERVICE_BASE_URL: http://activity-service:9082
+
+    ports:
+      - "9084:9084"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      activity-service:
+        condition: service_started
+
+    networks:
+      - habitloop-network
+
+  # --------------------------------------------------
+  # Analytics Service
+  # --------------------------------------------------
+  analytics-service:
+    build:
+      context: ../../source-code/backend/AnalyticsService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-analytics-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9085
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: analytics_service_user
+      SPRING_DATASOURCE_PASSWORD: analytics_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      APP_INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?INTERNAL_SERVICE_TOKEN must be set}
+
+    ports:
+      - "9085:9085"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - habitloop-network
+
+  # --------------------------------------------------
+  # Recommendation Service
+  # --------------------------------------------------
+  recommendation-service:
+    build:
+      context: ../../source-code/backend/RecommendationService
+      dockerfile: Dockerfile
+
+    container_name: habitloop-recommendation-service
+    restart: unless-stopped
+
+    environment:
+      SERVER_PORT: 9086
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/habitloop
+      SPRING_DATASOURCE_USERNAME: recommendation_service_user
+      SPRING_DATASOURCE_PASSWORD: recommendation_service_dev
+      APP_JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set}
+      APP_ANALYTICS_SERVICE_BASE_URL: http://analytics-service:9085
+
+    ports:
+      - "9086:9086"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analytics-service:
+        condition: service_started
+
+    networks:
+      - habitloop-network
+
+# --------------------------------------------------
+# Docker Network and Persistent Volume
+# --------------------------------------------------
+networks:
+  habitloop-network:
+    driver: bridge
+
+volumes:
+  habitloop-postgres-data:
+
+
+# services:
+#   eureka-server:
+#     build:
+#       context: ./source-code/EurekaDiscoveryServer
+#     restart: unless-stopped
+#     ports:
+#       - "8761:8761"
+  
+#   api-gateway:
+#     build:
+#       context: ./source-code/API-Gateway
+#     restart: unless-stopped
+#     ports:
+#       - "9012:9012"
+#     environment:
+#       EUREKA_URL: http://eureka-server:8761/eureka
+#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+#     depends_on:
+#       - eureka-server
+#       - auth-service
+#       - leave-service
+#       - notification-service
+  
+#   auth-service:
+#     build:
+#       context: ./source-code/AuthService
+#     restart: unless-stopped
+#     ports:
+#       - "9010"
+#     scale: 2 # Scale auth-service to 2 instances
+#     environment:
+#       MYSQL_HOST: mysql
+#       MYSQL_USER: auth_user
+#       MYSQL_PASSWORD: auth_pass
+#       EUREKA_URL: http://eureka-server:8761/eureka
+#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+#     depends_on:
+#       - eureka-server
+#       - mysql
+  
+#   leave-service:
+#     build:
+#       context: ./source-code/LeaveService
+#     restart: unless-stopped
+#     ports:
+#       - "9011"
+#     scale: 2 # Scale leave-service to 2 instances
+#     environment:
+#       MYSQL_HOST: mysql
+#       MYSQL_USER: leave_user
+#       MYSQL_PASSWORD: leave_pass
+#       EUREKA_URL: http://eureka-server:8761/eureka
+#       RABBITMQ_HOST: rabbitmq
+#       RABBITMQ_PORT: 5672
+#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+#     depends_on:
+#       - eureka-server
+#       - rabbitmq
+#       - mysql
+
+#   notification-service:
+#     build:
+#       context: ./source-code/NotificationService
+#     restart: unless-stopped
+#     ports:
+#       - "9013:9013"
+#     environment:
+#       EUREKA_URL: http://eureka-server:8761/eureka
+#       RABBITMQ_HOST: rabbitmq
+#       RABBITMQ_PORT: 5672
+#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+#     depends_on:
+#       - eureka-server
+#       - rabbitmq
+
+#   rabbitmq:
+#     image: rabbitmq:4-management
+#     restart: unless-stopped
+#     environment:
+#       RABBITMQ_DEFAULT_PASS: guest
+#       RABBITMQ_DEFAULT_USER: guest
+#     ports:
+#       - "5672:5672"
+#       - "15672:15672"
+#     volumes:
+#       - rabbitmq_data:/var/lib/rabbitmq
+#       - rabbitmq_log:/var/log/rabbitmq
+  
+#   zipkin:
+#     image: openzipkin/zipkin:latest
+#     ports:
+#       - "9411:9411"
+
+#   mysql:
+#     image: mysql:latest
+#     restart: unless-stopped
+#     environment:
+#       MYSQL_ROOT_PASSWORD: root
+#     ports:
+#       - "3306:3306"
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#       - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+  
+#   elasticsearch:
+#     image: docker.elastic.co/elasticsearch/elasticsearch:8.19.16
+#     environment:
+#       discovery.type: single-node
+#       xpack.security.enabled: false
+#     ports:
+#       - "9200:9200"
+#     volumes:
+#       - elasticsearch_data:/usr/share/elasticsearch/data
+  
+#   logstash:
+#     image: docker.elastic.co/logstash/logstash:8.19.16
+#     environment:
+#       xpack.monitoring.elasticsearch.hosts: http://elasticsearch:9200
+#     ports:
+#       - "5044:5044"
+#     volumes:
+#       - ./elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+#     depends_on:
+#       - elasticsearch
+
+#   kibana:
+#     image: docker.elastic.co/kibana/kibana:8.19.16
+#     environment:
+#       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+#     ports:
+#       - "5601:5601"
+#     depends_on:
+#       - elasticsearch
+
+#   filebeat:
+#     image: docker.elastic.co/beats/filebeat:9.4.2
+#     user: root
+#     volumes:
+#       - ./elk/filebeat.yml:/usr/share/filebeat/filebeat.yml
+#       - /var/lib/docker/containers:/var/lib/docker/containers:ro
+#       - /var/run/docker.sock:/var/run/docker.sock:ro
+#     depends_on:
+#       - logstash
+ 
+# volumes:
+#   rabbitmq_data:
+#   rabbitmq_log:
+#   mysql_data:
+#   elasticsearch_data:

@@ -21,6 +21,9 @@
 application-local.yml
 application-local.properties
 
+# Docker environment secrets
+infrastructure/docker/.env
+
 # Logs and OS files
 *.log
 .DS_Store
