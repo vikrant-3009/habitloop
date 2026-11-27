@@ -1,28 +1,35 @@
 server:
-  port: 9084
+  port: ${SERVER_PORT:9084}
 
 app:
   jwt:
-    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+    secret: ${APP_JWT_SECRET:mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm}
 
   webhook:
-    secret: myWebHookSecret
+    secret: ${APP_WEBHOOK_SECRET:myWebHookSecret}
 
   internal:
-    service-token: myInternalServiceToken
+    service-token: ${APP_INTERNAL_SERVICE_TOKEN:myInternalServiceToken}
 
   activity-service:
-    base-url: http://localhost:9082
+    base-url: ${APP_ACTIVITY_SERVICE_BASE_URL:http://localhost:9082}
 
 spring:
   application:
     name: integration-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/habitloop
-    username: integration_service_user
-    password: integration_service_dev
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/habitloop}
+    username: ${SPRING_DATASOURCE_USERNAME:integration_service_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:integration_service_dev}
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      data-source-properties:
+        ApplicationName: ${spring.application.name}
 
   jpa:
     hibernate:

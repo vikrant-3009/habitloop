@@ -1,21 +1,29 @@
 server:
-  port: 9083
+  port: ${SERVER_PORT:9083}
 
 app:
   jwt:
-    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+    secret: ${APP_JWT_SECRET:mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm}
+
   user-service:
-    base-url: http://localhost:9081
+    base-url: ${APP_USER_SERVICE_BASE_URL:http://localhost:9081}
 
 spring:
   application:
     name: challenge-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/habitloop
-    username: challenge_service_user
-    password: challenge_service_dev
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/habitloop}
+    username: ${SPRING_DATASOURCE_USERNAME:challenge_service_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:challenge_service_dev}
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      data-source-properties:
+        ApplicationName: ${spring.application.name}
 
   jpa:
     hibernate:

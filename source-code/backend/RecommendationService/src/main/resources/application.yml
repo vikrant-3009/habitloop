@@ -1,22 +1,29 @@
 server:
-  port: 9086
+  port: ${SERVER_PORT:9086}
 
 app:
   jwt:
-    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+    secret: ${APP_JWT_SECRET:mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm}
 
   analytics-service:
-    base-url: http://localhost:9085
+    base-url: ${APP_ANALYTICS_SERVICE_BASE_URL:http://localhost:9085}
 
 spring:
   application:
     name: recommendation-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/habitloop
-    username: recommendation_service_user
-    password: recommendation_service_dev
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/habitloop}
+    username: ${SPRING_DATASOURCE_USERNAME:recommendation_service_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:recommendation_service_dev}
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      data-source-properties:
+        ApplicationName: ${spring.application.name}
 
   jpa:
     hibernate:

@@ -1,21 +1,29 @@
 server:
-  port: 9085
+  port: ${SERVER_PORT:9085}
 
 app:
   jwt:
-    secret: mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm
+    secret: ${APP_JWT_SECRET:mySecretKey123912738aopsgkjsebqndfsopkvajoirjgh91f2opfng2moknm}
+
   internal:
-    service-token: myInternalServiceToken
+    service-token: ${APP_INTERNAL_SERVICE_TOKEN:myInternalServiceToken}
 
 spring:
   application:
     name: analytics-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/habitloop
-    username: analytics_service_user
-    password: analytics_service_dev
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/habitloop}
+    username: ${SPRING_DATASOURCE_USERNAME:analytics_service_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:analytics_service_dev}
     driver-class-name: org.postgresql.Driver
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      data-source-properties:
+        ApplicationName: ${spring.application.name}
 
   jpa:
     hibernate:

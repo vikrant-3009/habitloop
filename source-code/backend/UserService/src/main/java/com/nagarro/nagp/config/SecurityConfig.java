@@ -31,7 +31,7 @@ public class SecurityConfig {
                         authorizeRequests
                                 .requestMatchers("/api/auth/**").permitAll()
                                 .requestMatchers(
-                                        "/actuator/health", "/actuator/info").permitAll()
+                                        "/actuator/health", "/actuator/info", "/actuator/metrics").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(
