@@ -80,6 +80,13 @@ export async function apiFetch(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
+  // SvelteKit's CSRF check rejects mutating requests without a Content-Type
+  // (e.g. a body-less DELETE) when the Origin header doesn't match.
+  const method = (init.method ?? 'GET').toUpperCase();
+  if (!['GET', 'HEAD'].includes(method) && !headers.has('Content-Type') && init.body == null) {
+    headers.set('Content-Type', 'application/json');
+  }
+
   return fetch(input, {
     ...init,
     headers

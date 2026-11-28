@@ -20,8 +20,14 @@
 	const publicRoutes = ['/login', '/register'];
 
 	onMount(async () => {
-		const { defineCustomElements } = await import('habitloop-ui/loader');
-		defineCustomElements();
+		// Self-contained custom elements bundle; each module registers its own tag.
+		// The lazy loader can't be used here because Vite doesn't bundle its runtime-resolved *.entry.js chunks.
+		await Promise.all([
+			// @ts-ignore - this component entry point is not declared by the package.
+			import('habitloop-ui/components/hl-button'),
+			// @ts-ignore - this component entry point is not declared by the package.
+			import('habitloop-ui/components/hl-card')
+		]);
 	});
 
 	afterNavigate(() => {

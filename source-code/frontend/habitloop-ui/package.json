@@ -13,6 +13,14 @@
       "import": "./dist/habitloop-ui/habitloop-ui.esm.js",
       "require": "./dist/habitloop-ui/habitloop-ui.cjs.js"
     },
+    "./components": {
+      "import": "./dist/components/index.js",
+      "types": "./dist/components/index.d.ts"
+    },
+    "./components/*": {
+      "import": "./dist/components/*.js",
+      "types": "./dist/components/*.d.ts"
+    },
     "./my-component": {
       "import": "./dist/components/my-component.js",
       "types": "./dist/components/my-component.d.ts"

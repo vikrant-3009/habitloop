@@ -1,0 +1,14 @@
+**/node_modules
+**/.svelte-kit
+**/build
+**/dist
+**/.stencil
+**/www
+**/coverage
+**/.git
+**/.idea
+**/.vscode
+**/*.log
+**/.DS_Store
+**/playwright-report
+**/test-results

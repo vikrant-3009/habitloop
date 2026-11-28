@@ -213,6 +213,46 @@ services:
 
     networks:
       - habitloop-network
+  
+  # --------------------------------------------------
+  # Frontend Service
+  # --------------------------------------------------
+  frontend:
+    build:
+      context: ../../source-code/frontend
+      dockerfile: habitloop-web/Dockerfile
+    container_name: habitloop-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+
+      USER_SERVICE_URL: http://user-service:9081
+      ACTIVITY_SERVICE_URL: http://activity-service:9082
+      CHALLENGE_SERVICE_URL: http://challenge-service:9083
+      INTEGRATION_SERVICE_URL: http://integration-service:9084
+      ANALYTICS_SERVICE_URL: http://analytics-service:9085
+      RECOMMENDATION_SERVICE_URL: http://recommendation-service:9086
+
+    depends_on:
+      user-service:
+        condition: service_started
+      activity-service:
+        condition: service_started
+      challenge-service:
+        condition: service_started
+      integration-service:
+        condition: service_started
+      analytics-service:
+        condition: service_started
+      recommendation-service:
+        condition: service_started
+
+    networks:
+      - habitloop-network
 
 # --------------------------------------------------
 # Docker Network and Persistent Volume
@@ -223,154 +263,3 @@ networks:
 
 volumes:
   habitloop-postgres-data:
-
-
-# services:
-#   eureka-server:
-#     build:
-#       context: ./source-code/EurekaDiscoveryServer
-#     restart: unless-stopped
-#     ports:
-#       - "8761:8761"
-  
-#   api-gateway:
-#     build:
-#       context: ./source-code/API-Gateway
-#     restart: unless-stopped
-#     ports:
-#       - "9012:9012"
-#     environment:
-#       EUREKA_URL: http://eureka-server:8761/eureka
-#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
-#     depends_on:
-#       - eureka-server
-#       - auth-service
-#       - leave-service
-#       - notification-service
-  
-#   auth-service:
-#     build:
-#       context: ./source-code/AuthService
-#     restart: unless-stopped
-#     ports:
-#       - "9010"
-#     scale: 2 # Scale auth-service to 2 instances
-#     environment:
-#       MYSQL_HOST: mysql
-#       MYSQL_USER: auth_user
-#       MYSQL_PASSWORD: auth_pass
-#       EUREKA_URL: http://eureka-server:8761/eureka
-#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
-#     depends_on:
-#       - eureka-server
-#       - mysql
-  
-#   leave-service:
-#     build:
-#       context: ./source-code/LeaveService
-#     restart: unless-stopped
-#     ports:
-#       - "9011"
-#     scale: 2 # Scale leave-service to 2 instances
-#     environment:
-#       MYSQL_HOST: mysql
-#       MYSQL_USER: leave_user
-#       MYSQL_PASSWORD: leave_pass
-#       EUREKA_URL: http://eureka-server:8761/eureka
-#       RABBITMQ_HOST: rabbitmq
-#       RABBITMQ_PORT: 5672
-#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
-#     depends_on:
-#       - eureka-server
-#       - rabbitmq
-#       - mysql
-
-#   notification-service:
-#     build:
-#       context: ./source-code/NotificationService
-#     restart: unless-stopped
-#     ports:
-#       - "9013:9013"
-#     environment:
-#       EUREKA_URL: http://eureka-server:8761/eureka
-#       RABBITMQ_HOST: rabbitmq
-#       RABBITMQ_PORT: 5672
-#       ZIPKIN_URL: http://zipkin:9411/api/v2/spans
-#     depends_on:
-#       - eureka-server
-#       - rabbitmq
-
-#   rabbitmq:
-#     image: rabbitmq:4-management
-#     restart: unless-stopped
-#     environment:
-#       RABBITMQ_DEFAULT_PASS: guest
-#       RABBITMQ_DEFAULT_USER: guest
-#     ports:
-#       - "5672:5672"
-#       - "15672:15672"
-#     volumes:
-#       - rabbitmq_data:/var/lib/rabbitmq
-#       - rabbitmq_log:/var/log/rabbitmq
-  
-#   zipkin:
-#     image: openzipkin/zipkin:latest
-#     ports:
-#       - "9411:9411"
-
-#   mysql:
-#     image: mysql:latest
-#     restart: unless-stopped
-#     environment:
-#       MYSQL_ROOT_PASSWORD: root
-#     ports:
-#       - "3306:3306"
-#     volumes:
-#       - mysql_data:/var/lib/mysql
-#       - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
-  
-#   elasticsearch:
-#     image: docker.elastic.co/elasticsearch/elasticsearch:8.19.16
-#     environment:
-#       discovery.type: single-node
-#       xpack.security.enabled: false
-#     ports:
-#       - "9200:9200"
-#     volumes:
-#       - elasticsearch_data:/usr/share/elasticsearch/data
-  
-#   logstash:
-#     image: docker.elastic.co/logstash/logstash:8.19.16
-#     environment:
-#       xpack.monitoring.elasticsearch.hosts: http://elasticsearch:9200
-#     ports:
-#       - "5044:5044"
-#     volumes:
-#       - ./elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
-#     depends_on:
-#       - elasticsearch
-
-#   kibana:
-#     image: docker.elastic.co/kibana/kibana:8.19.16
-#     environment:
-#       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
-#     ports:
-#       - "5601:5601"
-#     depends_on:
-#       - elasticsearch
-
-#   filebeat:
-#     image: docker.elastic.co/beats/filebeat:9.4.2
-#     user: root
-#     volumes:
-#       - ./elk/filebeat.yml:/usr/share/filebeat/filebeat.yml
-#       - /var/lib/docker/containers:/var/lib/docker/containers:ro
-#       - /var/run/docker.sock:/var/run/docker.sock:ro
-#     depends_on:
-#       - logstash
- 
-# volumes:
-#   rabbitmq_data:
-#   rabbitmq_log:
-#   mysql_data:
-#   elasticsearch_data:
