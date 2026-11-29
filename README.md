@@ -1,5 +1,8 @@
 # HabitLoop – Architecture Overview
 
+## Repository Link
+> [vikrant-3009/habitloop](https://github.com/vikrant-3009/habitloop)
+
 ## 1. Project Overview
 
 HabitLoop is a multi-tenant activity tracking platform designed to help users build consistent habits, participate in community challenges, connect external integrations, and monitor their progress through analytics and recommendations.
@@ -99,7 +102,7 @@ flowchart TB
     ANS -.-> DDB
 ```
 
-*Note: Dashed connections represent asynchronous integrations or connections that are planned or awaiting end-to-end verification.*
+*Note: Dashed connections represent asynchronous integrations or connections that are planned to be implemented.*
 
 ### Application Request Flow
 

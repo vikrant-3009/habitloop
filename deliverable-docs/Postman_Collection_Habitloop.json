@@ -1,0 +1,947 @@
+{
+  "info": {
+    "_postman_id": "7f5c3d0c-043e-4fd7-bddb-e78bdef8e583",
+    "name": "NAGP_Case_Study_1_VikrantKatoch",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55147335",
+    "_collection_link": "https://go.postman.co/collection/55147335-7f5c3d0c-043e-4fd7-bddb-e78bdef8e583?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "User Service API",
+      "item": [
+        {
+          "name": "Register Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"organizationName\": \"ABC Test Organization\",\r\n  \"tenantSlug\": \"abc-test-org\",\r\n  \"fullName\": \"Dave Johnson\",\r\n  \"email\": \"dave@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9081/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Request",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"dave@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9081/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hello Request",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/api/auth/hello",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "auth",
+                "hello"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create a Member",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyNGM5ZTI4Yy0wZmRhLTRlNWMtYWM3My1iN2I1YzQxM2FhOGYiLCJ0ZW5hbnRJZCI6IjRjZTg4ODQwLTFlNzQtNDYxYy1iOTBkLTMyNzcxYzdlMDFiZCIsImVtYWlsIjoiamFuZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiSmFuZSBEb2UiLCJpYXQiOjE3OTU5NTE4ODAsImV4cCI6MTc5NTk1NTQ4MH0.qzywRQbNeYKlewwa_PEnMKyK3dQoBnmX2K5aJMquLeM",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Member 2\",\r\n  \"email\": \"member2@example.com\",\r\n  \"password\": \"Password@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9081/api/users/members",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "users",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Members",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhNjM3NTdkMi04NDVjLTQ1MTMtODIyZC03YjIyMWI4NGYxOWQiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTUzNjg2NSwiZXhwIjoxNzk1NTQwNDY1fQ.BcyBxkjb_zVK9jH44vt-3xD1iVH3I6SSh3PJLZf255A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/api/users/members",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "users",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Names from User IDs List",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4NzE2MDYxZC05YjA1LTQ2MDktYjQ4OC00NzNjN2NmODdlZjMiLCJ0ZW5hbnRJZCI6ImNkMTcyMWY3LTM5MTYtNDFlNi1iNGU1LTY0NGViYWY2Mjk2YyIsImVtYWlsIjoiamFuZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiSmFuZSBEb2UiLCJpYXQiOjE3OTU3NzE0OTcsImV4cCI6MTc5NTc3NTA5N30.99kSls0--EGKPJoxRglRh3sX9AdBwV-Itf4TKN-MnJg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"userIds\": [\r\n    \"8716061d-9b05-4609-b488-473c7cf87ef3\",\r\n    \"882436e0-2306-473c-a879-fbf35973b605\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9081/api/users/members/lookup",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "api",
+                "users",
+                "members",
+                "lookup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User Service Health Check",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Activity Service API",
+      "item": [
+        {
+          "name": "Get My Habit Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmNTcwNWEwYS01MDgxLTQzZDktOTRmMC1hOGJhMDgzOTQ2MjEiLCJ0ZW5hbnRJZCI6IjU4NDdiOTVmLTcwNWQtNDU2MS1iMjY5LWFhOTgzZTE5NWFkOSIsImVtYWlsIjoiam9obkBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiSm9obiBEb2UiLCJpYXQiOjE3OTU5NDE1MzAsImV4cCI6MTc5NTk0NTEzMH0.A5X5gtI1_8cNitfkB4eSFXWu-P_Ulp9cCmkV16a9fE8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/api/activities/habits",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "habits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Habit Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1Nzk4MzI5LCJleHAiOjE3OTU4MDE5Mjl9.sn5-Uzj_HwH8cv1cbiEvCP386L8rdQw44dhLbDjhMLU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Walking daily\",\r\n  \"description\": \"Walk 11k steps daily\",\r\n  \"frequency\": \"DAILY\",\r\n  \"target\": 11000,\r\n  \"unit\": \"STEPS\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9082/api/activities/habits",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "habits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Log Activity for a Habit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhNjM3NTdkMi04NDVjLTQ1MTMtODIyZC03YjIyMWI4NGYxOWQiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTUzNjg2NSwiZXhwIjoxNzk1NTQwNDY1fQ.BcyBxkjb_zVK9jH44vt-3xD1iVH3I6SSh3PJLZf255A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"actualValue\": 8200,\r\n  \"activityDate\": \"2026-11-23\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9082/api/activities/habits/63e8848f-c89b-40bb-8274-2c6f70446aa0/logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "habits",
+                "63e8848f-c89b-40bb-8274-2c6f70446aa0",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Activity Logs list for Habit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhNjM3NTdkMi04NDVjLTQ1MTMtODIyZC03YjIyMWI4NGYxOWQiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTUzNjg2NSwiZXhwIjoxNzk1NTQwNDY1fQ.BcyBxkjb_zVK9jH44vt-3xD1iVH3I6SSh3PJLZf255A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/api/activities/habits/63e8848f-c89b-40bb-8274-2c6f70446aa0/logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "habits",
+                "63e8848f-c89b-40bb-8274-2c6f70446aa0",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All My Logs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4NzE2MDYxZC05YjA1LTQ2MDktYjQ4OC00NzNjN2NmODdlZjMiLCJ0ZW5hbnRJZCI6ImNkMTcyMWY3LTM5MTYtNDFlNi1iNGU1LTY0NGViYWY2Mjk2YyIsImVtYWlsIjoiamFuZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTMzNDg0NSwiZXhwIjoxNzk1MzM4NDQ1fQ.jVgoDGilRKIJ1hnAEeOv7Smc0P8Bam4pxOzh1GzWG9I",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/api/activities/logs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Dashboard",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlZjMzM2EyYy1iMmNkLTQ3M2MtYWFhYy1mMTEyODk2ZTNiNDciLCJ0ZW5hbnRJZCI6IjVkYmY4MWEzLWQxYjEtNDdiYS04ZDBkLTAzY2FkMTc5YmE5ZCIsImVtYWlsIjoiam9obkBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTMzODk2NCwiZXhwIjoxNzk1MzQyNTY0fQ.wQhFkEiXa2YRx-RKwOdAPLevA_gPIcw1VMg4HzWtJ9U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/api/activities/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "api",
+                "activities",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Challenge Service API",
+      "item": [
+        {
+          "name": "Create a Challenge",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxZWU5YzhiMy0wNjFlLTQ5OGYtYWUwMS1iOGE4MzJjM2ZhMTYiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoibWVtYmVyMkBleGFtcGxlLmNvbSIsInJvbGUiOiJNRU1CRVIiLCJpYXQiOjE3OTU1Mzc4NjgsImV4cCI6MTc5NTU0MTQ2OH0.emtzvvLBLsII1tNv-t8Vo3XCzXjKEZhu8EdlHONgLxk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"30-Day Walking Challenge\",\r\n  \"description\": \"Walk 10k steps every day for 30 days.\",\r\n  \"target\": 10000,\r\n  \"unit\": \"STEPS\",\r\n  \"visibility\": \"PUBLIC\",\r\n  \"startDate\": \"2026-12-01\",\r\n  \"endDate\": \"2026-12-30\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9083/api/challenges",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9083",
+              "path": [
+                "api",
+                "challenges"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Public Challenges",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1ODA5MDYzLCJleHAiOjE3OTU4MTI2NjN9.h0hZ28Sff8_gl8BnM_YabTc6lGf7jRctaonBQODy2Pw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:9083/api/challenges",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9083",
+              "path": [
+                "api",
+                "challenges"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Join a Challenge",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxZWU5YzhiMy0wNjFlLTQ5OGYtYWUwMS1iOGE4MzJjM2ZhMTYiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoibWVtYmVyMkBleGFtcGxlLmNvbSIsInJvbGUiOiJNRU1CRVIiLCJpYXQiOjE3OTU1Mzc4NjgsImV4cCI6MTc5NTU0MTQ2OH0.emtzvvLBLsII1tNv-t8Vo3XCzXjKEZhu8EdlHONgLxk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:9083/api/challenges/98d816eb-5214-4c34-b8bf-1558036f359d/join",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9083",
+              "path": [
+                "api",
+                "challenges",
+                "98d816eb-5214-4c34-b8bf-1558036f359d",
+                "join"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Participants in a Challenge",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI4NzE2MDYxZC05YjA1LTQ2MDktYjQ4OC00NzNjN2NmODdlZjMiLCJ0ZW5hbnRJZCI6ImNkMTcyMWY3LTM5MTYtNDFlNi1iNGU1LTY0NGViYWY2Mjk2YyIsImVtYWlsIjoiamFuZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiSmFuZSBEb2UiLCJpYXQiOjE3OTU3NzU4NDIsImV4cCI6MTc5NTc3OTQ0Mn0.6KSw10tAIcgtHk_7eyo52IhjlV6_1eMHjR2z1PMnhGk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9083/api/challenges/8dca5146-e99b-4648-85d7-8d8c41a928c0/participants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9083",
+              "path": [
+                "api",
+                "challenges",
+                "8dca5146-e99b-4648-85d7-8d8c41a928c0",
+                "participants"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Integration Service API",
+      "item": [
+        {
+          "name": "Connect an Integration",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxZWU5YzhiMy0wNjFlLTQ5OGYtYWUwMS1iOGE4MzJjM2ZhMTYiLCJ0ZW5hbnRJZCI6IjNmMzZiNTg4LTQ1MDAtNDg5Yi1iNjljLTE0ZTMwZGI3Njc5ZCIsImVtYWlsIjoibWVtYmVyMkBleGFtcGxlLmNvbSIsInJvbGUiOiJNRU1CRVIiLCJpYXQiOjE3OTU1Mzc4NjgsImV4cCI6MTc5NTU0MTQ2OH0.emtzvvLBLsII1tNv-t8Vo3XCzXjKEZhu8EdlHONgLxk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"provider\": \"FITBIT\",\r\n  \"externalAccountId\": \"FITBIT-MEMBER2-USER-1004\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9084/api/integrations/connect",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9084",
+              "path": [
+                "api",
+                "integrations",
+                "connect"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Integrations",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmNTcwNWEwYS01MDgxLTQzZDktOTRmMC1hOGJhMDgzOTQ2MjEiLCJ0ZW5hbnRJZCI6IjU4NDdiOTVmLTcwNWQtNDU2MS1iMjY5LWFhOTgzZTE5NWFkOSIsImVtYWlsIjoiam9obkBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiSm9obiBEb2UiLCJpYXQiOjE3OTU5NDE1MzAsImV4cCI6MTc5NTk0NTEzMH0.A5X5gtI1_8cNitfkB4eSFXWu-P_Ulp9cCmkV16a9fE8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9084/api/integrations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9084",
+              "path": [
+                "api",
+                "integrations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete an Integration",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1ODIwNjMwLCJleHAiOjE3OTU4MjQyMzB9.peIruROLIfgKtPTrN1RiJhPV_HkfrgXRF9eTvws1Rlw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9084/api/integrations/178cbd74-9ad9-4601-bd1f-2dc75469e17c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9084",
+              "path": [
+                "api",
+                "integrations",
+                "178cbd74-9ad9-4601-bd1f-2dc75469e17c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create an Integration Event",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Webhook-Secret",
+                "value": "My_Secret_Webhook_abckas1231230lksa-1292384",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"externalEventId\": \"FITBIT-EVENT-10001\",\r\n  \"externalAccountId\": \"TEST-001\",\r\n  \"eventType\": \"ACTIVITY_COMPLETED\",\r\n  \"activityName\": \"STEPS\",\r\n  \"actualValue\": 9000,\r\n  \"activityDate\": \"2026-11-29\",\r\n  \"habitId\": \"29678d4f-241a-4810-ae23-ea32f8947455\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9084/api/integrations/webhooks/FITBIT",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9084",
+              "path": [
+                "api",
+                "integrations",
+                "webhooks",
+                "FITBIT"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Analytics Service API",
+      "item": [
+        {
+          "name": "Process Activity Analytics",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Internal-Service-Token",
+                "value": "myInternalServiceToken",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"activityLogId\": \"11111111-1111-1111-1111-111111111112\",\r\n  \"tenantId\": \"22222222-2222-2222-2222-222222222222\",\r\n  \"userId\": \"33333333-3333-3333-3333-333333333333\",\r\n  \"habitId\": \"44444444-4444-4444-4444-444444444444\",\r\n  \"actualValue\": 4000,\r\n  \"activityDate\": \"2026-11-22\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9085/internal/analytics/activities",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9085",
+              "path": [
+                "internal",
+                "analytics",
+                "activities"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1ODU1MDU4LCJleHAiOjE3OTU4NTg2NTh9.D260kIDFBUJso3F2QivuLJ5IK0EWUR5jJi0NPQH62a0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9085/api/analytics/dashboard?startDate=2026-11-17&endDate=2026-11-28",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9085",
+              "path": [
+                "api",
+                "analytics",
+                "dashboard"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "2026-11-17"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-11-28"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Recommendation Service API",
+      "item": [
+        {
+          "name": "Generate and save recommendations",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1ODIxNzgwLCJleHAiOjE3OTU4MjUzODB9._BBBqKPaA-1UYrRtGBP4p_AO0iUkiiBpkhPE-a5LfgY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9086/api/recommendations/generate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9086",
+              "path": [
+                "api",
+                "recommendations",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Recommendations",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyZTlmNTkyYS0xNzNiLTQ3MGItOTI1OC05ZTExN2Y5MDM5NjAiLCJ0ZW5hbnRJZCI6IjdmMDlkMWNmLTk3M2MtNGQ3Zi1iYTkyLTNkNGVkYmI5ZjU4MiIsImVtYWlsIjoiZGF2ZUBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImZ1bGxOYW1lIjoiRGF2ZSBKb2huc29uIiwiaWF0IjoxNzk1ODIxNzgwLCJleHAiOjE3OTU4MjUzODB9._BBBqKPaA-1UYrRtGBP4p_AO0iUkiiBpkhPE-a5LfgY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9086/api/recommendations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9086",
+              "path": [
+                "api",
+                "recommendations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dismiss a Recommendation",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJlZjMzM2EyYy1iMmNkLTQ3M2MtYWFhYy1mMTEyODk2ZTNiNDciLCJ0ZW5hbnRJZCI6IjVkYmY4MWEzLWQxYjEtNDdiYS04ZDBkLTAzY2FkMTc5YmE5ZCIsImVtYWlsIjoiam9obkBleGFtcGxlLmNvbSIsInJvbGUiOiJPV05FUiIsImlhdCI6MTc5NTUzNjI2MywiZXhwIjoxNzk1NTM5ODYzfQ.9jaMCZbOcMj5HOKmYiYa_qewxhy8aRRfz6uk8M2ij-4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9086/api/recommendations/86a0ec3a-a812-4c86-8c36-2628dd1cf3ae/dismiss",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9086",
+              "path": [
+                "api",
+                "recommendations",
+                "86a0ec3a-a812-4c86-8c36-2628dd1cf3ae",
+                "dismiss"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
