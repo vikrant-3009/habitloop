@@ -14,6 +14,10 @@ app:
   activity-service:
     base-url: ${APP_ACTIVITY_SERVICE_BASE_URL:http://localhost:9082}
 
+  aws:
+    region: ${APP_AWS_REGION:ap-south-1}
+    event-bus-name: ${APP_AWS_EVENT_BUS_NAME:nagp-habitloop-event-bus}
+
 spring:
   application:
     name: integration-service
